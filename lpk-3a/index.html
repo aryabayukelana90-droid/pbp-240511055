@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do List — Arya Bayu Kelana</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="profil">
+    <div class="profil-isi">
+      <img class="foto" src="foto-arya.jpg" alt="Foto Arya Bayu Kelana">
+      <div class="identitas">
+        <p class="matkul">LKP 3A · Pemrograman Berbasis Platform</p>
+        <h2 class="nama">Arya Bayu Kelana</h2>
+        <dl class="data">
+          <div><dt>NIM</dt><dd>240511055</dd></div>
+          <div><dt>Kelas</dt><dd>TI24D</dd></div>
+        </dl>
+        <p class="kampus">S1 Teknik Informatika<br>Universitas Muhammadiyah Cirebon</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="app">
+    <h1>📝 To-Do List</h1>
+
+    <form id="form-todo">
+      <input type="text" id="input-todo" placeholder="Tulis tugas baru..." required>
+      <button type="submit">Tambah</button>
+    </form>
+
+    <div class="ringkasan">
+      <p id="stats">0 tugas belum selesai</p>
+      <div class="bar" aria-hidden="true"><div id="progress"></div></div>
+    </div>
+
+    <ul id="list-todo"></ul>
+  </main>
+
+  <footer class="footer">Dibuat dengan HTML, CSS &amp; JavaScript murni</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
