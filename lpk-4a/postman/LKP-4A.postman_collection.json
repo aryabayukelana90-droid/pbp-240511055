@@ -1,0 +1,19 @@
+{
+  "info": {
+    "name": "LKP 4A - REST API Express | Arya Bayu Kelana 240511055 TI24D",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "base", "value": "http://localhost:3000" }],
+  "item": [
+    { "name": "a. GET semua", "request": { "method": "GET", "url": "{{base}}/api/items" } },
+    { "name": "b. GET by id", "request": { "method": "GET", "url": "{{base}}/api/items/1" } },
+    { "name": "c. POST", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+      "body": { "mode": "raw", "raw": "{ \"nama\": \"Keyboard\", \"harga\": 300000 }" }, "url": "{{base}}/api/items" } },
+    { "name": "d. PUT", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }],
+      "body": { "mode": "raw", "raw": "{ \"harga\": 7500000 }" }, "url": "{{base}}/api/items/1" } },
+    { "name": "e. DELETE", "request": { "method": "DELETE", "url": "{{base}}/api/items/2" } },
+    { "name": "Bonus: GET id tidak ada (404)", "request": { "method": "GET", "url": "{{base}}/api/items/999" } },
+    { "name": "Bonus: POST tanpa harga (400)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }],
+      "body": { "mode": "raw", "raw": "{ \"nama\": \"Tanpa Harga\" }" }, "url": "{{base}}/api/items" } }
+  ]
+}
