@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventaris Item · Arya Bayu Kelana · LKP 4B</title>
+<style>
+  :root {
+    --bg: #070b16;
+    --panel: rgba(255,255,255,.045);
+    --panel-2: rgba(255,255,255,.07);
+    --line: rgba(255,255,255,.09);
+    --text: #e9edf7;
+    --muted: #8d97b3;
+    --green: #00ed64;
+    --green-d: #13aa52;
+    --cyan: #38bdf8;
+    --violet: #a78bfa;
+    --red: #ff6b7a;
+    --amber: #fbbf24;
+    --radius: 16px;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { color-scheme: dark; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5; min-height: 100vh;
+    background-image:
+      radial-gradient(900px 500px at 8% -10%, rgba(0,237,100,.14), transparent 60%),
+      radial-gradient(800px 500px at 100% 0%, rgba(56,189,248,.12), transparent 60%),
+      radial-gradient(700px 500px at 50% 110%, rgba(167,139,250,.10), transparent 60%);
+    background-attachment: fixed;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 22px 20px 60px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); backdrop-filter: blur(8px); }
+
+  /* Top bar */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; letter-spacing: .5px; color: #04210f;
+    background: linear-gradient(135deg, var(--green), var(--cyan)); box-shadow: 0 8px 24px rgba(0,237,100,.25); }
+  .brand h1 { font-size: 17px; font-weight: 700; line-height: 1.2; }
+  .brand p { font-size: 12.5px; color: var(--muted); }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    background: var(--panel); border: 1px solid var(--line); color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+  .pill.ok { color: var(--green); border-color: rgba(0,237,100,.35); background: rgba(0,237,100,.08); }
+  .pill.ok .dot { background: var(--green); box-shadow: 0 0 10px var(--green); animation: pulse 2s infinite; }
+  .pill.bad { color: var(--red); border-color: rgba(255,107,122,.35); background: rgba(255,107,122,.08); }
+  .pill.bad .dot { background: var(--red); }
+  @keyframes pulse { 50% { opacity: .35; } }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; padding: 28px; margin-bottom: 18px; overflow: hidden; position: relative; }
+  .eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--green); font-weight: 700; margin-bottom: 10px; }
+  .hero h2 { font-size: clamp(26px, 4.2vw, 40px); line-height: 1.12; font-weight: 800; letter-spacing: -.02em; }
+  .grad { background: linear-gradient(90deg, var(--green), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .sub { color: var(--muted); margin-top: 12px; max-width: 52ch; font-size: 14.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip { font-size: 12px; padding: 5px 11px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--line); color: #cfd6ea; font-family: var(--mono); }
+  .idcard { align-self: center; padding: 18px 20px; border-radius: 14px; border: 1px solid rgba(0,237,100,.28);
+    background: linear-gradient(160deg, rgba(0,237,100,.09), rgba(56,189,248,.05)); }
+  .idcard small { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .idcard .nm { font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+  .idcard dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin-top: 12px; font-size: 13.5px; }
+  .idcard dt { color: var(--muted); }
+  .idcard dd { font-weight: 600; font-family: var(--mono); font-size: 13px; }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+  .stat { padding: 16px 18px; }
+  .stat span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .stat b { display: block; font-size: 24px; margin-top: 4px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stat:nth-child(1) b { color: var(--green); } .stat:nth-child(2) b { color: var(--cyan); }
+  .stat:nth-child(3) b { color: var(--violet); } .stat:nth-child(4) b { color: var(--amber); }
+
+  /* Toolbar */
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; padding: 14px; margin-bottom: 14px; align-items: center; }
+  input, select, button { font: inherit; color: inherit; }
+  .field { background: rgba(0,0,0,.28); border: 1px solid var(--line); border-radius: 10px; padding: 10px 13px; outline: none; transition: border-color .15s, box-shadow .15s; }
+  .field:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(0,237,100,.15); }
+  .field::placeholder { color: #66708d; }
+  select.field { cursor: pointer; }
+  .toolbar .grow { flex: 1; min-width: 180px; }
+  .btn { border: 1px solid var(--line); background: var(--panel-2); padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 600; transition: transform .1s, background .15s, border-color .15s; }
+  .btn:hover { background: rgba(255,255,255,.11); }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: linear-gradient(135deg, var(--green), #19d88a); color: #04210f; border-color: transparent; box-shadow: 0 6px 20px rgba(0,237,100,.22); }
+  .btn.primary:hover { filter: brightness(1.07); }
+  .btn.danger { color: var(--red); }
+  .btn.sm { padding: 6px 11px; font-size: 13px; border-radius: 8px; }
+
+  /* Table */
+  .tablebox { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 720px; }
+  th { text-align: left; font-size: 11.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  td { padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,.05); font-size: 14.5px; vertical-align: middle; }
+  tr:last-child td { border-bottom: 0; }
+  tbody tr { transition: background .15s; }
+  tbody tr:hover { background: rgba(255,255,255,.03); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .name { font-weight: 600; }
+  .oid { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(56,189,248,.12); color: var(--cyan); border: 1px solid rgba(56,189,248,.25); }
+  .stok-low { color: var(--amber); font-weight: 700; }
+  .act { display: flex; gap: 6px; justify-content: flex-end; }
+  .when { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+  .empty { padding: 56px 20px; text-align: center; color: var(--muted); }
+  .empty big { display: block; font-size: 34px; margin-bottom: 6px; }
+  .skeleton { height: 14px; border-radius: 6px; background: linear-gradient(90deg, rgba(255,255,255,.04), rgba(255,255,255,.10), rgba(255,255,255,.04)); background-size: 200% 100%; animation: sh 1.2s infinite; }
+  @keyframes sh { to { background-position: -200% 0; } }
+
+  /* API log */
+  .logcard { margin-top: 18px; padding: 18px; }
+  .logcard h3 { font-size: 14px; margin-bottom: 4px; }
+  .logcard > p { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+  .logline { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; flex-wrap: wrap; }
+  .badge { padding: 2px 9px; border-radius: 6px; font-weight: 700; font-size: 12px; }
+  .s2 { background: rgba(0,237,100,.14); color: var(--green); }
+  .s4 { background: rgba(251,191,36,.15); color: var(--amber); }
+  .s5, .s0 { background: rgba(255,107,122,.15); color: var(--red); }
+  .method { color: var(--violet); font-weight: 700; }
+  .ms { color: var(--muted); margin-left: auto; }
+  pre.json { margin-top: 12px; background: rgba(0,0,0,.35); border: 1px solid var(--line); border-radius: 10px; padding: 14px; font-family: var(--mono); font-size: 12.5px; max-height: 240px; overflow: auto; color: #cfe3ff; white-space: pre-wrap; word-break: break-word; }
+
+  footer { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 30px; }
+  footer b { color: var(--text); }
+
+  /* Dialog */
+  dialog { margin: auto; border: 1px solid var(--line); border-radius: 18px; padding: 0; width: min(460px, 92vw); background: #0d1324; color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  dialog::backdrop { background: rgba(3,6,14,.7); backdrop-filter: blur(3px); }
+  .dlg { padding: 24px; }
+  .dlg h3 { font-size: 19px; margin-bottom: 4px; }
+  .dlg > p { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  label { display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+  .grp { margin-bottom: 14px; }
+  .grp .field { width: 100%; }
+  .ferr { display: none; background: rgba(255,107,122,.1); border: 1px solid rgba(255,107,122,.35); color: #ffb3bb; padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-bottom: 14px; }
+  .ferr.show { display: block; }
+  .dlgact { display: flex; justify-content: flex-end; gap: 10px; margin-top: 6px; }
+
+  /* Toast */
+  #toasts { position: fixed; right: 18px; bottom: 18px; display: flex; flex-direction: column; gap: 10px; z-index: 50; }
+  .toast { padding: 12px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; background: #111a30; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.5); animation: in .25s ease; max-width: 320px; }
+  .toast.ok { border-color: rgba(0,237,100,.4); } .toast.err { border-color: rgba(255,107,122,.5); color: #ffb3bb; }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding: 22px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo">AB</div>
+      <div>
+        <h1>Inventaris Item</h1>
+        <p>LKP 4B · Express + Mongoose + MongoDB Atlas</p>
+      </div>
+    </div>
+    <span id="dbPill" class="pill"><span class="dot"></span><span id="dbText">Memeriksa database…</span></span>
+  </header>
+
+  <section class="hero card">
+    <div>
+      <p class="eyebrow">Pemrograman Berbasis Platform · Pertemuan 7</p>
+      <h2>Integrasi Database <span class="grad">MongoDB</span> untuk REST API</h2>
+      <p class="sub">Data tersimpan permanen di MongoDB Atlas. Setiap aksi di bawah memanggil endpoint CRUD asli — lihat respons dan status code-nya langsung di panel log.</p>
+      <div class="chips">
+        <span class="chip">GET /api/items</span><span class="chip">POST</span><span class="chip">PUT /:id</span><span class="chip">DELETE /:id</span>
+      </div>
+    </div>
+    <aside class="idcard" aria-label="Identitas mahasiswa">
+      <small>Disusun oleh</small>
+      <div class="nm">Arya Bayu Kelana</div>
+      <dl>
+        <dt>NIM</dt><dd>240511055</dd>
+        <dt>Kelas</dt><dd>TI24D</dd>
+        <dt>Prodi</dt><dd>S1 Teknik Informatika</dd>
+        <dt>Kampus</dt><dd>Univ. Muhammadiyah Cirebon</dd>
+      </dl>
+    </aside>
+  </section>
+
+  <section class="stats" aria-label="Ringkasan">
+    <div class="card stat"><span>Jumlah Item</span><b id="stItem">–</b></div>
+    <div class="card stat"><span>Total Stok</span><b id="stStok">–</b></div>
+    <div class="card stat"><span>Nilai Inventaris</span><b id="stNilai">–</b></div>
+    <div class="card stat"><span>Kategori</span><b id="stKat">–</b></div>
+  </section>
+
+  <section class="card toolbar">
+    <input id="qCari" class="field grow" type="search" placeholder="Cari nama item…" aria-label="Cari nama item">
+    <select id="qKat" class="field" aria-label="Filter kategori"><option value="">Semua kategori</option></select>
+    <select id="qUrut" class="field" aria-label="Urutkan">
+      <option value="terbaru">Terbaru</option>
+      <option value="terlama">Terlama</option>
+      <option value="termurah">Harga termurah</option>
+      <option value="termahal">Harga termahal</option>
+      <option value="nama">Nama A–Z</option>
+    </select>
+    <button id="btnTambah" class="btn primary" type="button">＋ Tambah Item</button>
+  </section>
+
+  <section class="card tablebox">
+    <table>
+      <thead>
+        <tr><th>Item</th><th>Kategori</th><th class="num">Harga</th><th class="num">Stok</th><th>Diperbarui</th><th></th></tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div id="empty" class="empty" hidden><big>📦</big>Belum ada data yang cocok. Tambahkan item pertama Anda.</div>
+  </section>
+
+  <section class="card logcard" aria-live="polite">
+    <h3>📡 Respons API terakhir</h3>
+    <p>Gunakan panel ini sebagai bukti status code (200 / 201 / 400 / 404) saat demo.</p>
+    <div id="logHead" class="logline"><span class="badge s2">—</span><span style="color:var(--muted)">Belum ada request.</span></div>
+    <pre id="logBody" class="json" hidden></pre>
+  </section>
+
+  <footer>
+    <b>Arya Bayu Kelana</b> · NIM 240511055 · TI24D · Teknik Informatika · Universitas Muhammadiyah Cirebon
+  </footer>
+</div>
+
+<dialog id="dlg">
+  <form class="dlg" id="form" method="dialog" novalidate>
+    <h3 id="dlgTitle">Tambah Item</h3>
+    <p id="dlgSub">Isi data lalu simpan ke MongoDB.</p>
+    <div id="ferr" class="ferr" role="alert"></div>
+    <div class="grp"><label for="fNama">Nama *</label><input id="fNama" class="field" type="text" placeholder="mis. Headset Bluetooth" autocomplete="off"></div>
+    <div class="row2">
+      <div class="grp"><label for="fHarga">Harga (Rp) *</label><input id="fHarga" class="field" type="number" min="0" step="1" placeholder="250000"></div>
+      <div class="grp"><label for="fStok">Stok</label><input id="fStok" class="field" type="number" min="0" step="1" placeholder="0"></div>
+    </div>
+    <div class="grp"><label for="fKat">Kategori</label><input id="fKat" class="field" type="text" placeholder="umum" list="katList" autocomplete="off"><datalist id="katList"></datalist></div>
+    <div class="dlgact">
+      <button type="button" class="btn" id="btnBatal">Batal</button>
+      <button type="submit" class="btn primary" id="btnSimpan">Simpan</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toasts"></div>
+
+<script>
+(() => {
+  const API = "/api/items";
+  const $ = (s) => document.querySelector(s);
+  const rupiah = (n) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(n || 0);
+  const angka = (n) => new Intl.NumberFormat("id-ID").format(n || 0);
+  const tgl = (d) => new Date(d).toLocaleString("id-ID", { dateStyle: "medium", timeStyle: "short" });
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  let items = [];
+  let editId = null;
+  let kategoriAda = new Set();
+
+  /* ---------- Toast ---------- */
+  function toast(pesan, tipe = "ok") {
+    const el = document.createElement("div");
+    el.className = "toast " + tipe;
+    el.textContent = pesan;
+    $("#toasts").appendChild(el);
+    setTimeout(() => el.remove(), 3200);
+  }
+
+  /* ---------- Log respons API ---------- */
+  function catat(method, url, status, json, ms) {
+    const kelas = status >= 500 || status === 0 ? "s5" : status >= 400 ? "s4" : "s2";
+    $("#logHead").innerHTML =
+      `<span class="badge ${kelas}">${status || "ERR"}</span>` +
+      `<span class="method">${esc(method)}</span><span>${esc(url)}</span>` +
+      `<span class="ms">${Math.round(ms)} ms</span>`;
+    const pre = $("#logBody");
+    let teks = JSON.stringify(json, null, 2);
+    if (teks.length > 1400) teks = teks.slice(0, 1400) + "\n… (dipotong)";
+    pre.textContent = teks;
+    pre.hidden = false;
+  }
+
+  /* ---------- Pemanggil API ---------- */
+  async function api(method, url, body, senyap = false) {
+    const t0 = performance.now();
+    const opt = { method, headers: {} };
+    if (body !== undefined) { opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(body); }
+    let res, json;
+    try {
+      res = await fetch(url, opt);
+      json = await res.json().catch(() => ({}));
+    } catch (e) {
+      if (!senyap) catat(method, url, 0, { sukses: false, pesan: "Tidak dapat menghubungi server" }, performance.now() - t0);
+      throw new Error("Tidak dapat menghubungi server");
+    }
+    if (!senyap) catat(method, url, res.status, json, performance.now() - t0);
+    if (!res.ok) throw new Error(json.pesan || "Permintaan gagal");
+    return json;
+  }
+
+  /* ---------- Render ---------- */
+  function render() {
+    const tbody = $("#tbody");
+    $("#empty").hidden = items.length > 0;
+    tbody.innerHTML = items.map((it) => `
+      <tr>
+        <td><div class="name">${esc(it.nama)}</div><div class="oid">${esc(it._id)}</div></td>
+        <td><span class="tag">${esc(it.kategori)}</span></td>
+        <td class="num">${rupiah(it.harga)}</td>
+        <td class="num ${it.stok <= 5 ? "stok-low" : ""}">${angka(it.stok)}</td>
+        <td class="when">${esc(tgl(it.updatedAt))}</td>
+        <td><div class="act">
+          <button class="btn sm" data-aksi="edit" data-id="${esc(it._id)}" type="button">Edit</button>
+          <button class="btn sm danger" data-aksi="hapus" data-id="${esc(it._id)}" type="button">Hapus</button>
+        </div></td>
+      </tr>`).join("");
+
+    $("#stItem").textContent = angka(items.length);
+    $("#stStok").textContent = angka(items.reduce((a, i) => a + (i.stok || 0), 0));
+    $("#stNilai").textContent = rupiah(items.reduce((a, i) => a + i.harga * (i.stok || 0), 0));
+    $("#stKat").textContent = angka(new Set(items.map((i) => i.kategori)).size);
+  }
+
+  function isiKategori(data) {
+    const pilih = $("#qKat");
+    const saatIni = pilih.value;
+    if (!saatIni) kategoriAda = new Set(data.map((i) => i.kategori));
+    const daftar = [...kategoriAda].sort();
+    pilih.innerHTML = '<option value="">Semua kategori</option>' +
+      daftar.map((k) => `<option value="${esc(k)}">${esc(k)}</option>`).join("");
+    pilih.value = daftar.includes(saatIni) ? saatIni : "";
+    $("#katList").innerHTML = daftar.map((k) => `<option value="${esc(k)}">`).join("");
+  }
+
+  // senyap=true → refresh setelah POST/PUT/DELETE tidak menimpa log respons aksi tersebut
+  async function muat(senyap = false) {
+    const p = new URLSearchParams();
+    if ($("#qCari").value.trim()) p.set("cari", $("#qCari").value.trim());
+    if ($("#qKat").value) p.set("kategori", $("#qKat").value);
+    p.set("urut", $("#qUrut").value);
+    try {
+      const json = await api("GET", `${API}?${p}`, undefined, senyap);
+      items = json.data;
+      isiKategori(items);
+      render();
+    } catch (e) {
+      toast(e.message, "err");
+    }
+  }
+
+  /* ---------- Dialog tambah / edit ---------- */
+  const dlg = $("#dlg");
+  function bukaForm(item) {
+    editId = item ? item._id : null;
+    $("#dlgTitle").textContent = item ? "Edit Item" : "Tambah Item";
+    $("#dlgSub").textContent = item ? "Perbarui data — dikirim sebagai PUT." : "Isi data lalu simpan ke MongoDB (POST).";
+    $("#fNama").value = item ? item.nama : "";
+    $("#fHarga").value = item ? item.harga : "";
+    $("#fStok").value = item ? item.stok : "";
+    $("#fKat").value = item ? item.kategori : "";
+    $("#ferr").classList.remove("show");
+    dlg.showModal();
+    $("#fNama").focus();
+  }
+
+  $("#btnTambah").addEventListener("click", () => bukaForm(null));
+  $("#btnBatal").addEventListener("click", () => dlg.close());
+
+  $("#form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const body = { nama: $("#fNama").value };
+    // Kirim apa adanya agar validasi server (400) bisa ditunjukkan
+    body.harga = $("#fHarga").value === "" ? undefined : Number($("#fHarga").value);
+    if ($("#fStok").value !== "") body.stok = Number($("#fStok").value);
+    if ($("#fKat").value.trim()) body.kategori = $("#fKat").value;
+
+    const tombol = $("#btnSimpan");
+    tombol.disabled = true;
+    try {
+      if (editId) await api("PUT", `${API}/${editId}`, body);
+      else await api("POST", API, body);
+      dlg.close();
+      toast(editId ? "Item berhasil diperbarui" : "Item berhasil ditambahkan");
+      await muat(true);
+    } catch (err) {
+      const box = $("#ferr");
+      box.textContent = err.message;
+      box.classList.add("show");
+    } finally {
+      tombol.disabled = false;
+    }
+  });
+
+  /* ---------- Aksi tabel ---------- */
+  $("#tbody").addEventListener("click", async (e) => {
+    const btn = e.target.closest("button[data-aksi]");
+    if (!btn) return;
+    const it = items.find((i) => i._id === btn.dataset.id);
+    if (!it) return;
+    if (btn.dataset.aksi === "edit") return bukaForm(it);
+    if (!confirm(`Hapus "${it.nama}" dari database?`)) return;
+    try {
+      await api("DELETE", `${API}/${it._id}`);
+      toast("Item berhasil dihapus");
+      await muat(true);
+    } catch (err) {
+      toast(err.message, "err");
+    }
+  });
+
+  /* ---------- Filter ---------- */
+  let timer;
+  $("#qCari").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => muat(), 300); });
+  $("#qKat").addEventListener("change", () => muat());
+  $("#qUrut").addEventListener("change", () => muat());
+
+  /* ---------- Status database ---------- */
+  async function cekDb() {
+    const pill = $("#dbPill");
+    try {
+      const res = await fetch("/api/health");
+      const j = await res.json();
+      const ok = res.ok && j.database === "terhubung";
+      pill.className = "pill " + (ok ? "ok" : "bad");
+      $("#dbText").textContent = ok ? `MongoDB terhubung · ${j.namaDatabase}` : `Database ${j.database || "tidak tersedia"}`;
+    } catch {
+      pill.className = "pill bad";
+      $("#dbText").textContent = "Server tidak terjangkau";
+    }
+  }
+
+  $("#tbody").innerHTML = '<tr><td colspan="6"><div class="skeleton" style="width:60%"></div></td></tr>'.repeat(3);
+  cekDb();
+  muat();
+  setInterval(cekDb, 15000);
+})();
+</script>
+</body>
+</html>

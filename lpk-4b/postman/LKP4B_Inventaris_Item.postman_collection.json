@@ -1,0 +1,320 @@
+{
+  "info": {
+    "name": "LKP 4B — Inventaris Item API (Arya Bayu Kelana · 240511055 · TI24D)",
+    "description": "Koleksi pengujian LKP 4B: REST API Express + MongoDB Atlas.\nUrutan 1–5 = 5 screenshot Postman yang diminta modul.\nUrutan 6–8 = pengujian error handling (400/404).\nJalankan berurutan (Collection Runner) agar variabel {{itemId}} terisi otomatis.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "itemId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "A. Lima Pengujian Utama (screenshot wajib)",
+      "item": [
+        {
+          "name": "1. GET semua item",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/items",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "items"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"sukses true & ada jumlah\", () => { pm.expect(j.sukses).to.be.true; pm.expect(j.jumlah).to.be.a(\"number\"); });",
+                  "if (j.data && j.data.length) pm.collectionVariables.set(\"itemId\", j.data[0]._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "2. POST tambah item (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/items",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "items"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Keyboard Mekanik\",\n  \"harga\": 300000,\n  \"kategori\": \"elektronik\",\n  \"stok\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201 Created\", () => pm.response.to.have.status(201));",
+                  "const d = pm.response.json().data;",
+                  "pm.test(\"_id otomatis dari MongoDB\", () => pm.expect(d._id).to.match(/^[0-9a-f]{24}$/));",
+                  "pm.test(\"createdAt & updatedAt ada\", () => { pm.expect(d.createdAt).to.exist; pm.expect(d.updatedAt).to.exist; });",
+                  "pm.collectionVariables.set(\"itemId\", d._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "3. GET item by id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/items/{{itemId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "items",
+                "{{itemId}}"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"_id sama dengan yang diminta\", () => pm.expect(pm.response.json().data._id).to.eql(pm.collectionVariables.get(\"itemId\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "4. PUT ubah harga",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/items/{{itemId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "items",
+                "{{itemId}}"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"harga\": 7500000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Harga berubah jadi 7.500.000\", () => pm.expect(pm.response.json().data.harga).to.eql(7500000));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "5. DELETE hapus item",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/items/{{itemId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "items",
+                "{{itemId}}"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Pesan berhasil dihapus\", () => pm.expect(pm.response.json().pesan).to.eql(\"Berhasil dihapus\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "B. Pengujian Error Handling",
+      "item": [
+        {
+          "name": "6. POST tanpa nama → 400",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/items",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "items"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"harga\": 1000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"sukses false\", () => pm.expect(pm.response.json().sukses).to.be.false);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "7. GET ID tidak valid → 400",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/items/bukan-id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "items",
+                "bukan-id"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400 Bad Request\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"sukses false\", () => pm.expect(pm.response.json().sukses).to.be.false);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "8. GET ID valid tapi tidak ada → 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/items/64b7f0f0f0f0f0f0f0f0f0f0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "items",
+                "64b7f0f0f0f0f0f0f0f0f0f0"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 404 Not Found\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
